@@ -1,8 +1,8 @@
 FROM tutum/apache-php
 
-MAINTAINER [Alejandro Baez](https://twitter.com/a_baez)
-
-RUN apt-get update && apt-get install -yq git postgresql
+RUN apt-get update \
+	&& apt-get install -yq git postgresql ca-certificates php5-pgsql \
+	&& update-ca-certificates
 
 RUN rm /app -rf
 RUN git clone https://github.com/Flyspray/flyspray.git /app
@@ -13,7 +13,7 @@ RUN ln -s /app/flyspray.conf.php /app/cache/
 
 WORKDIR /app
 
-RUN composer self-update
+RUN composer self-update 2.2.24
 RUN composer install
 
 RUN chown www-data:www-data /app -R

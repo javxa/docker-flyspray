@@ -1,15 +1,19 @@
-db:
-  image: postgres
-  environment:
-    - POSTGRES_PASSWORD=somepass
-    - POSTGRES_USER=flyspray
-
-web:
-  build: .
-  ports:
-    - "80:80"
-  links:
-    - db
-  volumes:
-    - ./app/cache:/app/cache
-    - ./app/attachments:/app/attachments
+services:
+  db:
+    image: postgres:13
+    command: ["postgres", "-c", "password_encryption=md5"]
+    environment:
+      - POSTGRES_PASSWORD=somepass
+      - POSTGRES_USER=flyspray
+      - POSTGRES_DB=flyspray
+      - POSTGRES_INITDB_ARGS=--auth-host=md5 --auth-local=trust
+  
+  web:
+    build: .
+    ports:
+      - "80:80"
+    links:
+      - db
+    volumes:
+      - ./app/cache:/app/cache
+      - ./app/attachments:/app/attachments
