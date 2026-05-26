@@ -1,7 +1,7 @@
 FROM tutum/apache-php
 
 RUN apt-get update \
-	&& apt-get install -yq git postgresql ca-certificates php5-pgsql \
+	&& apt-get install -yq git ca-certificates \
 	&& update-ca-certificates
 
 RUN rm /app -rf
