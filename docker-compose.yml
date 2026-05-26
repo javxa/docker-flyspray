@@ -1,19 +1,38 @@
 services:
-  db:
-    image: postgres:13
-    command: ["postgres", "-c", "password_encryption=md5"]
+
+  mysql:
+    image: mysql:5.7
+    env_file: .env
     environment:
-      - POSTGRES_PASSWORD=somepass
-      - POSTGRES_USER=flyspray
-      - POSTGRES_DB=flyspray
-      - POSTGRES_INITDB_ARGS=--auth-host=md5 --auth-local=trust
+      - MYSQL_DATABASE=flyspray
+      - MYSQL_ROOT_PASSWORD=$DB_ROOT_PASSWORD
+      - MYSQL_USER=$DB_USER
+      - MYSQL_PASSWORD=$DB_PASSWORD
+    ports:
+      # Uncomment to allow external database access
+      - $DB_PORT:3306
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - shared-network
   
   web:
+    restart: unless-stopped
     build: .
     ports:
-      - "80:80"
+      - 80:80
     links:
-      - db
+      - mysql
     volumes:
-      - ./app/cache:/app/cache
       - ./app/attachments:/app/attachments
+      - ./app/cache:/app/cache
+      - ./app/flyspray.conf.php:/app/flyspray.conf.php
+    networks:
+      - shared-network
+
+networks:
+  shared-network:
+    driver: bridge
+
+volumes:
+  mysql_data:
