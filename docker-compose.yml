@@ -37,10 +37,12 @@ services:
       - traefik.http.routers.flyspray.entrypoints=websecure
       - traefik.http.routers.flyspray.tls.certresolver=le
       - traefik.http.services.flyspray.loadbalancer.server.port=80
+      - traefik.http.services.flyspray.loadbalancer.passhostheader=true
+      - traefik.http.routers.flyspray.middlewares=flyspray-headers
       - traefik.http.middlewares.flyspray-headers.headers.customrequestheaders.X-Forwarded-Proto=https
       - traefik.http.middlewares.flyspray-headers.headers.customrequestheaders.X-Forwarded-Port=443
-      - traefik.http.routers.flyspray.middlewares=flyspray-headers
-      - traefik.http.services.flyspray.loadbalancer.passhostheader=true
+      - traefik.http.middlewares.flyspray-headers.headers.customrequestheaders.Host=fly.javxa.com
+
 networks:
   proxy:
     external: true
