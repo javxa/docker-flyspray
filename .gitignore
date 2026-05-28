@@ -1,2 +1,5 @@
 backup/
 .env
+*.gz
+*.tgz
+*.tar
